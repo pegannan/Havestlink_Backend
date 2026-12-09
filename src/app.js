@@ -3,6 +3,8 @@ const helmet = require('helmet');
 const cors = require('cors');
 const pool = require('./db');
 const authRoutes = require('./routes/auth');
+const meRoutes = require('./routes/me');
+const { authRequired, requireRole } = require('./middleware/auth');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -28,6 +30,12 @@ app.get('/health', async (req, res) => {
 });
 
 app.use('/auth', authRoutes);
+app.use('/me', meRoutes);
+
+// TEMPORARY test route. Delete this on Day 4.
+app.get('/_test/farmers-only', authRequired, requireRole('farmer'), (req, res) => {
+  res.json({ ok: true, message: 'You are a farmer' });
+});
 
 // Anything not matched above
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
