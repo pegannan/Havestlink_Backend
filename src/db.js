@@ -1,4 +1,9 @@
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// By default pg returns NUMERIC columns as strings and DATE columns as
+// Date objects (which can shift by timezone). Fix both once, here.
+types.setTypeParser(1700, parseFloat); // NUMERIC -> number
+types.setTypeParser(1082, (v) => v);   // DATE    -> 'YYYY-MM-DD' string
 
 const isProd = process.env.NODE_ENV === 'production';
 
