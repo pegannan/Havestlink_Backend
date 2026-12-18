@@ -3,10 +3,12 @@ const helmet = require('helmet');
 const cors = require('cors');
 const pool = require('./db');
 const listingsRoutes = require('./routes/listings');
+const guidesRoutes = require('./routes/guides');
 const authRoutes = require('./routes/auth');
 const meRoutes = require('./routes/me');
 const errorHandler = require('./middleware/errorHandler');
 const inquiriesRoutes = require('./routes/inquiries');
+
 
 const app = express();
 
@@ -33,6 +35,7 @@ app.get('/health', async (req, res) => {
 app.use('/auth', authRoutes);
 app.use('/me', meRoutes);
 app.use('/listings', listingsRoutes);
+app.use('/guides', guidesRoutes);
 app.use(inquiriesRoutes);
 
 // Anything not matched above
