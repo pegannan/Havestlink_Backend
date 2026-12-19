@@ -198,7 +198,7 @@ router.get(
               (SELECT COUNT(*)::int FROM inquiries i
                 WHERE i.listing_id = l.id AND i.status = 'pending') AS pending_inquiries
        FROM listings l
-       WHERE l.seller_id = $1 AND l.removed = false
+       WHERE l.seller_id = $1
        ORDER BY l.created_at DESC`,
       [req.user.id]
     );
