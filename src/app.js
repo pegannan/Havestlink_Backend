@@ -8,7 +8,7 @@ const authRoutes = require('./routes/auth');
 const meRoutes = require('./routes/me');
 const errorHandler = require('./middleware/errorHandler');
 const inquiriesRoutes = require('./routes/inquiries');
-
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 
@@ -37,6 +37,7 @@ app.use('/me', meRoutes);
 app.use('/listings', listingsRoutes);
 app.use('/guides', guidesRoutes);
 app.use(inquiriesRoutes);
+app.use('/admin', adminRoutes);
 
 // Anything not matched above
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
