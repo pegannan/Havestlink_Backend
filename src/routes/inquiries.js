@@ -13,20 +13,20 @@ const idRule = param('id').isInt({ min: 1 }).withMessage('Invalid id');
 // Contact phone numbers are shared only once an inquiry is ACCEPTED.
 const BUYER_SELECT = `
   SELECT i.*, l.produce_name, l.variety, l.unit, l.unit_price, l.market,
-         user.name AS seller_name,
-         CASE WHEN i.status = 'accepted' THEN user.phone END AS seller_phone
+         u.name AS seller_name,
+         CASE WHEN i.status = 'accepted' THEN u.phone END AS seller_phone
   FROM inquiries i
   JOIN listings l ON l.id = i.listing_id
-  JOIN users user ON user.id = l.seller_id`;
+  JOIN users u ON u.id = l.seller_id`;
 
 const SELLER_SELECT = `
   SELECT i.*, l.produce_name, l.variety, l.unit, l.market,
          l.quantity AS stock_remaining,
-         buyer.name AS buyer_name, buyer.market AS buyer_market,
-         CASE WHEN i.status = 'accepted' THEN buyer.phone END AS buyer_phone
+         b.name AS buyer_name, b.market AS buyer_market,
+         CASE WHEN i.status = 'accepted' THEN b.phone END AS buyer_phone
   FROM inquiries i
   JOIN listings l ON l.id = i.listing_id
-  JOIN users buyer ON buyer.id = i.buyer_id`;
+  JOIN users b ON b.id = i.buyer_id`;
 
 async function inTransaction(fn) {
   const client = await pool.connect();
@@ -162,7 +162,7 @@ router.patch(
           throw httpError(409, `Only ${row.quantity} remaining. Decline this request instead.`);
         }
 
-        // The stock flips to Sold Out at zero
+        // Take the stock; flip to Sold Out at zero
         const upd = await client.query(
           `UPDATE listings
            SET quantity  = quantity - $1::numeric,
