@@ -1,6 +1,4 @@
--- HarvestLink Board schema (PostgreSQL)
--- Safe to re-run locally: drops and recreates everything.
--- Do NOT run against a database that holds data you want to keep.
+-- HarvestLink Board schema (PostgreSQL) with tables for users, listings, inquiries and guides.
 
 DROP TABLE IF EXISTS inquiries CASCADE;
 DROP TABLE IF EXISTS listings  CASCADE;

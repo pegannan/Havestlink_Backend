@@ -1,8 +1,4 @@
 // Loads the sample data from demoData.js into a database.
-//
-// Usage:
-//   node scripts/seedDemo.js <databaseUrl>
-//
 // It refuses to run twice, so it will not create duplicates.
 
 const { Pool } = require('pg');
@@ -19,7 +15,7 @@ async function main() {
     process.exit(1);
   }
 
-  // Hosted databases need SSL; a local one does not.
+  // SSL for hosted database; a local one doesn'y need it.
   const isLocal = /localhost|127\.0\.0\.1/.test(databaseUrl);
   const pool = new Pool({
     connectionString: databaseUrl,

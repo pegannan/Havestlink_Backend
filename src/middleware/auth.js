@@ -3,7 +3,7 @@ const pool = require('../db');
 const httpError = require('../utils/httpError');
 
 // Use on any route that needs a logged-in user.
-// Reads "Authorization: Bearer <token>", checks it, and sets req.user.
+// Reads the "Authorization: Bearer <token>", checks it, and sets req.user.
 async function authRequired(req, res, next) {
   try {
     const [scheme, token] = (req.headers.authorization || '').split(' ');
@@ -33,8 +33,7 @@ async function authRequired(req, res, next) {
   }
 }
 
-// Use AFTER authRequired. Example: requireRole('farmer')
-// or requireRole('farmer', 'admin') to allow either.
+// Use AFTER authRequired. for example: requireRole('farmer') or requireRole('farmer', 'admin') to allow either.
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) return next(httpError(401, 'Login required'));

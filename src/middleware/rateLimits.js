@@ -25,7 +25,7 @@ const registerLimiter = rateLimit({
   message: tooMany('sign-up attempts'),
 });
 
-// A generous ceiling for everything else, to blunt simple flooding
+// A generous ceiling for everything else,  simplify flooding
 const apiLimiter = rateLimit({
   ...common,
   windowMs: 15 * 60 * 1000,

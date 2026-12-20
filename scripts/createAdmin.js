@@ -1,11 +1,5 @@
 // Creates an admin account, or resets the password of an existing admin.
 // Admins cannot self-register, so this script is the only way to make one.
-//
-// Usage:
-//   node scripts/createAdmin.js <databaseUrl> <email> <password> "<name>"
-//
-// Example (local):
-//   node scripts/createAdmin.js postgres://postgres:PASS@localhost:5432/harvestlink admin@harvestlink.test Admin12345 "Site Admin"
 
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
@@ -22,7 +16,7 @@ async function main() {
     process.exit(1);
   }
 
-  // Hosted databases (Neon, Render) need SSL; a local one does not.
+  // Hosted databases (Render) need SSL; a local one does not.
   const isLocal = /localhost|127\.0\.0\.1/.test(databaseUrl);
   const pool = new Pool({
     connectionString: databaseUrl,

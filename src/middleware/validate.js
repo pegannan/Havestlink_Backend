@@ -1,3 +1,5 @@
+// this middleware checks the results of express-validator rules and returns a 400 error if any failed. Otherwise it calls next().
+
 const { validationResult } = require('express-validator');
 
 // Place after a list of express-validator rules.

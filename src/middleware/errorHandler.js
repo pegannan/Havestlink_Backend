@@ -1,4 +1,4 @@
-// Postgres error codes we can explain in plain words instead of a vague 500.
+// Postgres error codes I explain in plain words instead of a vague 500.
 // [HTTP status, message shown to the person]
 const DATABASE_ERRORS = {
   '22001': [400, 'Some text is too long'],

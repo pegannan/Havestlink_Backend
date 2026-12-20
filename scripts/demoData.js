@@ -1,9 +1,7 @@
-// SAMPLE DATA for demonstrating HarvestLink. None of this is real.
-// Names, phone numbers, prices and quantities are invented.
+// SAMPLE DATA for demonstrating user flow in HarvestLink. Names, phone numbers, prices and quantities are invented.
 
 const DEMO_PASSWORD = 'HarvestDemo1';
 
-// The first three are farmers, the last three are buyers.
 const users = [
   { name: 'Ama Mensah',    email: 'farmer@harvestlink.test',  role: 'farmer', region: 'Ashanti',       market: 'Kejetia',        phone: '0240000001' },
   { name: 'Kofi Boateng',  email: 'farmer2@harvestlink.test', role: 'farmer', region: 'Bono East',     market: 'Techiman',       phone: '0240000002' },
