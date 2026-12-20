@@ -13,13 +13,13 @@ const FRESHNESS = ['fresh_harvest', 'sell_soon', 'sold_out'];
 // Every listing query starts from this, so stock_level is always derived fresh.
 const BASE_SELECT = `
   SELECT l.*,
-         user.name   AS seller_name,
-         user.region AS seller_region,
+         u.name   AS seller_name,
+         u.region AS seller_region,
          CASE WHEN l.quantity = 0 THEN 'out'
               WHEN l.quantity <= l.low_stock_threshold THEN 'low'
               ELSE 'in_stock' END AS stock_level
   FROM listings l
-  JOIN users user ON user.id = l.seller_id`;
+  JOIN users u ON u.id = l.seller_id`;
 
 const hasValue = (v) => v !== undefined && v !== null && v !== '';
 const escapeLike = (s) => String(s).replace(/[\\%_]/g, '\\$&');
@@ -110,9 +110,6 @@ const listRules = [
     .withMessage('Invalid freshness filter'),
   query('sort').optional({ values: 'falsy' }).isIn(['newest', 'price_low', 'price_high'])
     .withMessage('Invalid sort option'),
-  
-  query('min_price').optional({ values: 'falsy' }).isFloat({ min: 0 }).withMessage('min_price must be 0 or more'),
-  query('max_price').optional({ values: 'falsy' }).isFloat({ min: 0 }).withMessage('max_price must be 0 or more'),
 ];
 
 const ORDER = {
@@ -127,7 +124,7 @@ router.get(
   listRules,
   validate,
   asyncHandler(async (req, res) => {
-    const { produce, market, region, freshness, q, sort, location, min_price, max_price} = req.query;
+    const { produce, market, region, freshness, q, sort } = req.query;
     const page = parseInt(req.query.page, 10) || 1;
     const limit = parseInt(req.query.limit, 10) || 12;
 
@@ -141,18 +138,6 @@ router.get(
     if (produce) addLike('l.produce_name', produce);
     if (market) addLike('l.market', market);
     if (region) addLike('l.region', region);
-        if (location) {
-      params.push(`%${escapeLike(location)}%`);
-      where.push(`(l.market ILIKE $${params.length} OR l.region ILIKE $${params.length})`);
-    }
-    if (min_price) {
-      params.push(Number(min_price));
-      where.push(`l.unit_price >= $${params.length}`);
-    }
-    if (max_price) {
-      params.push(Number(max_price));
-      where.push(`l.unit_price <= $${params.length}`);
-    }
     if (freshness) {
       params.push(freshness);
       where.push(`l.freshness = $${params.length}`);
@@ -198,7 +183,7 @@ router.get(
               (SELECT COUNT(*)::int FROM inquiries i
                 WHERE i.listing_id = l.id AND i.status = 'pending') AS pending_inquiries
        FROM listings l
-       WHERE l.seller_id = $1
+       WHERE l.seller_id = $1 AND l.removed = false
        ORDER BY l.created_at DESC`,
       [req.user.id]
     );
