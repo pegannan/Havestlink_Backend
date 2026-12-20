@@ -1,7 +1,7 @@
 // SAMPLE DATA for demonstrating HarvestLink. None of this is real.
 // Names, phone numbers, prices and quantities are invented.
 
-const DEMO_PASSWORD = 'HarvestLink1234';
+const DEMO_PASSWORD = 'HarvestDemo1';
 
 // The first three are farmers, the last three are buyers.
 const users = [
