@@ -2,16 +2,21 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const pool = require('./db');
-const listingsRoutes = require('./routes/listings');
-const guidesRoutes = require('./routes/guides');
+const { loginLimiter, registerLimiter, apiLimiter } = require('./middleware/rateLimits');
+const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/auth');
 const meRoutes = require('./routes/me');
-const errorHandler = require('./middleware/errorHandler');
+const listingsRoutes = require('./routes/listings');
 const inquiriesRoutes = require('./routes/inquiries');
-const adminRoutes = require('./routes/admin');
 const inquiryEdits = require('./routes/inquiryEdits');
+const guidesRoutes = require('./routes/guides');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
+
+// Render puts a proxy in front of the server. Without this every visitor would
+// look like the same IP address to the rate limiter.
+app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(
@@ -20,7 +25,8 @@ app.use(
     origin: (process.env.CLIENT_ORIGIN || '').split(',').map((s) => s.trim()),
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: '20kb' })); // plenty for our forms, small enough to refuse junk
+app.use(apiLimiter);
 
 // Smoke test: proves the server, .env and database all work together
 app.get('/health', async (req, res) => {
@@ -33,13 +39,17 @@ app.get('/health', async (req, res) => {
   }
 });
 
+// Stricter limits on the two account endpoints, before the routes themselves
+app.use('/auth/login', loginLimiter);
+app.use('/auth/register', registerLimiter);
+
 app.use('/auth', authRoutes);
 app.use('/me', meRoutes);
 app.use('/listings', listingsRoutes);
-app.use('/guides', guidesRoutes);
 app.use(inquiriesRoutes);
+app.use(inquiryEdits);
+app.use('/guides', guidesRoutes);
 app.use('/admin', adminRoutes);
-app.use('/inquiry-edits', inquiryEdits);
 
 // Anything not matched above
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
