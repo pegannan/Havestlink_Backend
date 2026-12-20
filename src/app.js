@@ -1,3 +1,5 @@
+// import necessary modules and middleware
+
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -39,7 +41,8 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// Stricter limits on the two account endpoints, before the routes themselves
+// Stricter limits on the two account endpoints, before the routes themselves. 
+// strict limits are needed because these endpoints are public and could be abused by a bot. The other endpoints are protected by authentication, so they don't need such strict limits.
 app.use('/auth/login', loginLimiter);
 app.use('/auth/register', registerLimiter);
 
@@ -54,7 +57,6 @@ app.use('/admin', adminRoutes);
 // Anything not matched above
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 
-// Must be last
 app.use(errorHandler);
 
 module.exports = app;

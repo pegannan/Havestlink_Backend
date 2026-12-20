@@ -4,7 +4,8 @@ const jwt = require('jsonwebtoken');
 // but nobody can change it without the secret, so never put secrets in it.
 function signToken(user) {
   return jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
-    expiresIn: '7d',
+    // this token expires in 5 minutes, so the client must refresh it often. This is a security measure to limit the damage if a token is stolen.
+    expiresIn: '5m',
   });
 }
 

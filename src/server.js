@@ -1,3 +1,5 @@
+// load environment variables, check for required ones, and start the Express app.
+
 require('dotenv').config(); // must run before anything else reads process.env
 
 if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) {
