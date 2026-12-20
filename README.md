@@ -21,7 +21,7 @@ Three roles:
 
 Beyond the brief: **automatic stock tracking** (I implemented stock drops when a seller accepts an inquiry, listings become Sold Out at zero, I added low-stock warnings and progress bars), an inbox badge that alerts new requests and answers, and a responsive layout for phones, tablets and desktops.
 
-Design choices are explained in [DECISONS.md](Decisions.md), and the AI contributionis in [AI_LOG.md](AI_LOG.md).
+Design choices are explained in [DECISONS.md](Decisions.md), and the AI contributionis in [AI_LOG.md](AI_Log.md).
 
 ## Deployment links
 
