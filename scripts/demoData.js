@@ -1,7 +1,7 @@
 // SAMPLE DATA for demonstrating HarvestLink. None of this is real.
 // Names, phone numbers, prices and quantities are invented.
 
-const DEMO_PASSWORD = 'HarvestDemo1';
+const DEMO_PASSWORD = 'HarvestLink1234';
 
 // The first three are farmers, the last three are buyers.
 const users = [
@@ -55,7 +55,7 @@ const listings = [
     inq: [[0, 40, 'declined', 'Is a discount possible?', 'Price is fixed this week']] },
 
   // A removed listing, so the admin "Removed" filter has something to show
-  { farmer: 0, produce: 'Tomatoes', variety: 'Roma', start: 30, left: 30, unit: 'crate', price: 480, fresh: 'sell_soon', days: 2, removed: true, notes: 'Removed by an admin for the demo' },
+  { farmer: 0, produce: 'Tomatoes', variety: 'Roma', start: 30, left: 30, unit: 'crate', price: 480, fresh: 'sell_soon', days: 2, removed: true, notes: 'Removed by an admin' },
 ];
 
 module.exports = { DEMO_PASSWORD, users, listings };

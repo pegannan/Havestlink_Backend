@@ -49,7 +49,7 @@ router.get(
   })
 );
 
-// ---------- Listing moderation ----------
+// Listing moderation
 
 // GET /admin/listings?status=live|removed|all
 router.get(
