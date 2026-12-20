@@ -17,7 +17,7 @@ This is the detailed log. A shorter version is in the README.
 | Frontend pages | Claude | Drafted the side menu, bottom bar, filters, and pop-ups | I directed all pages (index, listings, login, etc), and the responsive stylesheet. I also changed the header layout, side menu, buyer search pop-up, and filter tabs and tested the pages in the browser. |
 | Guides content | Google | Researched 11 starter guides for post-harvest loss | I checked each guide against FAO, IITA or CSIR sources. |
 | Deployment | None | - | I created the accounts and services, set the environment variables and loaded the data myself. |
-| Documentation | None | Drafted README.md and Decisions.md | Drafted  and edited README.md and Decisions.md  to match what I built.  |
+| Documentation | Claude | Drafted README.md | Drafted and edited README.md and Decisions.md  to match what I built.  |
 
 ## Personal reflection
 
