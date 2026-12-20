@@ -13,13 +13,13 @@ const FRESHNESS = ['fresh_harvest', 'sell_soon', 'sold_out'];
 // Every listing query starts from this, so stock_level is always derived fresh.
 const BASE_SELECT = `
   SELECT l.*,
-         u.name   AS seller_name,
-         u.region AS seller_region,
+         user.name   AS seller_name,
+         user.region AS seller_region,
          CASE WHEN l.quantity = 0 THEN 'out'
               WHEN l.quantity <= l.low_stock_threshold THEN 'low'
               ELSE 'in_stock' END AS stock_level
   FROM listings l
-  JOIN users u ON u.id = l.seller_id`;
+  JOIN users user ON user.id = l.seller_id`;
 
 const hasValue = (v) => v !== undefined && v !== null && v !== '';
 const escapeLike = (s) => String(s).replace(/[\\%_]/g, '\\$&');

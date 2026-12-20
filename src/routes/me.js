@@ -1,3 +1,5 @@
+// This file defines the /me routes, which are for the logged-in user to view and edit their own profile. It is mounted at /me in app.js.
+
 const express = require('express');
 const { body } = require('express-validator');
 const pool = require('../db');
@@ -38,8 +40,7 @@ const profileRules = [
 ];
 
 // PUT /me : update my profile
-// Only these five fields can change. Email, role and password are
-// deliberately NOT here, so sending them in the body does nothing.
+// Only these five fields can change. Email, role and password are not editable here. (Password changes are handled in auth.js.)
 router.put(
   '/',
   profileRules,

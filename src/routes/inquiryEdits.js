@@ -6,7 +6,7 @@ const validate = require('../middleware/validate');
 const asyncHandler = require('../utils/asyncHandler');
 const httpError = require('../utils/httpError');
 
-// A buyer changing or withdrawing their OWN inquiry.
+// A buyer can change or remove their OWN inquiry.
 // (The seller's accept and decline live in inquiries.js.)
 const router = express.Router();
 
@@ -72,7 +72,7 @@ router.delete(
       [id, req.user.id]
     );
     if (!deleted.rows[0]) {
-      // Work out why: not theirs (404) or already accepted (409)
+      // Work out why item failed: not theirs (404) or already accepted (409)
       const own = await pool.query(
         'SELECT 1 FROM inquiries WHERE id = $1 AND buyer_id = $2',
         [id, req.user.id]

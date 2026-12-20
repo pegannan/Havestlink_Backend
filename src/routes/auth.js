@@ -81,4 +81,5 @@ router.post(
   })
 );
 
+// module.exports is for testing purposes, so the app can mount this router at /auth
 module.exports = router;

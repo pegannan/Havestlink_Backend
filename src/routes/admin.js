@@ -1,3 +1,4 @@
+
 const express = require('express');
 const { body, query, param } = require('express-validator');
 const pool = require('../db');
@@ -15,7 +16,7 @@ router.use(authRequired, requireRole('admin'));
 const TOPICS = ['drying', 'crate_handling', 'storage_conditions', 'reducing_spoilage', 'general'];
 const idRule = param('id').isInt({ min: 1 }).withMessage('Invalid id');
 
-// ---------- Summary counts ----------
+// Summary counts
 
 // GET /admin/summary
 router.get(
@@ -24,7 +25,7 @@ router.get(
     const count = async (sql) => (await pool.query(sql)).rows[0].n;
 
     const [active, total, inquiries, pending, low] = await Promise.all([
-      // "Active" = still on the board and not sold out (see Decisions.md)
+      // "Active" means still on the board and not sold out
       count(`SELECT COUNT(*)::int AS n FROM listings WHERE removed = false AND freshness <> 'sold_out'`),
       count(`SELECT COUNT(*)::int AS n FROM listings WHERE removed = false`),
       count(`SELECT COUNT(*)::int AS n FROM inquiries`),
@@ -33,10 +34,11 @@ router.get(
              WHERE removed = false AND quantity > 0 AND quantity <= low_stock_threshold`),
     ]);
 
-    // Users grouped by role, with a zero for any role nobody has yet
+    
     const roles = await pool.query('SELECT role, COUNT(*)::int AS n FROM users GROUP BY role');
+    // Users grouped by role, with a zero for any role nobody has yet
     const usersByRole = { farmer: 0, buyer: 0, admin: 0 };
-    roles.rows.forEach((r) => { usersByRole[r.role] = r.n; });
+    roles.rows.forEach((role) => { usersByRole[role.role] = role.n; });
 
     res.json({
       active_listings: active,
@@ -59,7 +61,7 @@ router.get(
   validate,
   asyncHandler(async (req, res) => {
     const status = req.query.status || 'live';
-    // These strings are fixed in our code, never built from user input
+    // These strings are fixed in the code, never built from user input
     const where = { live: 'WHERE l.removed = false', removed: 'WHERE l.removed = true', all: '' }[status];
 
     const { rows } = await pool.query(
@@ -73,7 +75,7 @@ router.get(
   })
 );
 
-// PUT /admin/listings/:id : fix inaccurate details on any listing.
+// PUT /admin/listings/:id : to fix inaccurate details on any listing.
 // Stock and freshness are left alone on purpose, so the stock rules stay with the seller.
 router.put(
   '/listings/:id',
@@ -127,7 +129,7 @@ router.delete(
   })
 );
 
-// ---------- Guides ----------
+// Guides
 
 const guideRules = [
   body('title').trim().isLength({ min: 1, max: 200 }).withMessage('Title is required (max 200 characters)'),
@@ -160,12 +162,12 @@ router.put(
   guideRules,
   validate,
   asyncHandler(async (req, res) => {
-    const b = req.body;
+    const body = req.body;
     const { rows } = await pool.query(
       `UPDATE guides
        SET title = $1, crop = $2, topic = $3, body = $4, sources = $5, updated_at = now()
        WHERE id = $6 RETURNING *`,
-      [b.title, b.crop, b.topic, b.body, b.sources || null, Number(req.params.id)]
+      [body.title, body.crop, body.topic, body.body, body.sources || null, Number(req.params.id)]
     );
     if (!rows[0]) throw httpError(404, 'Guide not found');
     res.json({ guide: rows[0] });
