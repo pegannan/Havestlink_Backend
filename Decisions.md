@@ -1,11 +1,11 @@
 # Design Decisions: HarvestLink Board
 
-The exam paper leaves several points open. This file records how I resolved each one and why.
+This file records how I designed the app logic and ambigious question.
 
 ## Roles
 - Three roles: `farmer` (seller), `buyer` (buyer/trader) and `admin`.
 - Each account has exactly one role. A farmer cannot send inquiries and a buyer cannot post listings. A farmer who also wants to buy registers a separate buyer account.
-- The paper's heading mentions "Educator". Admins fill that role by managing the post-harvest guides. I did not add a self-registered Educator role, because anyone could then publish farming advice.
+- The paper's heading mentions "Educator". Admins fill that role by managing the post-harvest guides. I did not add a self-registered Educator role, because anyone could then publish farming advice and I did not want that.
 - Public registration allows only `farmer` or `buyer`. Admin accounts are created directly in the database with `scripts/createAdmin.js`.
 
 ## Pages and access
@@ -56,11 +56,11 @@ The exam paper leaves several points open. This file records how I resolved each
 ## Post-harvest guides
 - Written as general guidance in plain words for common Ghanaian crops, grouped into sections by topic: drying, crate handling, storage conditions and reducing spoilage.
 - Guides can be searched and filtered by crop and topic. Only admins can add or change them.
-- `TODO: state which sources (FAO, IITA, CSIR, MoFA) you checked the guides against.`
+- Sources: FAO, IITA, CSIR, MoFA.
 
 ## Admin
 - Admins can review, edit and remove any listing, and add, edit and delete guides.
-- Summary counts: **active listings** (not removed, not Sold Out), **inquiries placed** (all ever sent) and **users by role**. The dashboard also shows pending inquiries and low-stock listings.
+- Summary counts: **active listings**, **inquiries placed** (all sent) and **users by role**. The dashboard also shows pending inquiries and low-stock listings.
 
 ## Interface
 - Mobile first. Tablets and desktops get a top bar with a side menu. Phones get a bottom bar, with a round button in the middle (post produce for farmers, a "what are you looking for?" search for buyers).
@@ -71,9 +71,8 @@ The exam paper leaves several points open. This file records how I resolved each
 ## Left out on purpose
 - Photo uploads: free hosting does not keep uploaded files, and images are not required.
 - Live chat between buyers and sellers: out of scope and risky to build in the time available.
-- A "report this listing" feature: it needs its own table and an admin review screen.
 
 ## Hosting and data
-- Frontend on GitHub Pages and backend on Render's free plan. The free web service sleeps after a while, so the first request can take 30 to 60 seconds.
-- `TODO: Database. Render's free PostgreSQL expires 30 days after creation (created on <date>, expires about <date>). Neon's free plan has no expiry. Keep ONE of these sentences and delete the other.`
+- Frontend on GitHub Pages and backend on Render. The free web service sleeps after a while, so the first request can take 30 to 60 seconds.
+- Database. Render's free PostgreSQL expires 30 days after creation (created on 18/12/2026, expires about 17/01/2027).
 - The demo listings, prices and inquiries are **sample data**, not real market prices.

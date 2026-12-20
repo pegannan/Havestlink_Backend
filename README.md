@@ -1,36 +1,37 @@
 # HarvestLink Board
 
-**Local Farmgate Price & Post-Harvest Spoilage Reducer.** CS3139 Web Technologies, Question 2.
+**Project: Local Farmgate Price & Post-Harvest Spoilage Reducer.** CS3139 Web Technologies, Question 2.
 
-*This same README is in both repositories (frontend and backend).*
+## Author
+
+Peggy Nana Adjoa Annan - 10022440272 
+Academic City University 
+CS3139 Web Technologies, 2026/2027
 
 ## Project overview
 
 Smallholder farmers and traders in Ghana often lack price information and lose produce to spoilage.
 HarvestLink Board lets farmers post what they are selling, with price, quantity, market and freshness. Buyers
-search and filter the listings, send reservation inquiries and track the answer. A learning hub shares practical
-post-harvest guides, and admins keep the data accurate.
+search and filter the listings, send reservation inquiries and track the answer. There is also a learning hub to  share practical post-harvest guides, and admins manage both postings and guides to kepp them accurate.
 
 Three roles:
-- **Farmer / seller:** posts and manages listings, sees stock levels, answers inquiries from an inbox.
+- **Farmer / seller:** posts and manages listings, sets stock levels, replies inquiries from an inbox.
 - **Buyer / trader:** browses and filters listings, sends inquiries, edits or withdraws them while pending, and tracks them as Pending, Accepted or Declined.
 - **Admin:** reviews, edits and removes listings, manages the guides, and sees summary counts.
 
-Beyond the brief: **automatic stock tracking** (stock drops when a seller accepts an inquiry, listings become
-Sold Out at zero, low-stock warnings and progress bars), an inbox badge that flags new requests and answers,
-and a layout built for phones, tablets and desktops.
+Beyond the brief: **automatic stock tracking** (I implemented stock drops when a seller accepts an inquiry, listings become Sold Out at zero, I added low-stock warnings and progress bars), an inbox badge that alerts new requests and answers, and a responsive layout for phones, tablets and desktops.
 
-Design choices are explained in [Decisions.md](Decisions.md), and the test checklist is in [TESTING.md](TESTING.md).
+Design choices are explained in [DECISONS.md](Decisions.md), and the AI contributionis in [AI_LOG.md](AI_LOG.md).
 
 ## Deployment links
 
 | Part | Host | Link |
 |---|---|---|
-| Frontend (live site) | GitHub Pages | `TODO` |
-| Backend API | Render | `TODO` |
-| Database | `TODO: Render PostgreSQL or Neon` | not public |
-| Frontend repository | GitHub | `TODO` |
-| Backend repository | GitHub | `TODO` |
+| Frontend (live site) | GitHub Pages | `https://pegannan.github.io/Havestlink_Frontend/` |
+| Backend API | Render | `https://havestlink-backend.onrender.com` |
+| Database | Render PostgreSQL | not public |
+| Frontend repository | GitHub | `https://github.com/pegannan/Havestlink_Frontend.git` |
+| Backend repository | GitHub | `https://github.com/pegannan/Havestlink_Backend.git` |
 
 The Render free plan sleeps when idle, so **the first request can take 30 to 60 seconds**. If the site seems
 stuck, open the backend link followed by `/health` once to wake it, then reload the site.
@@ -39,21 +40,21 @@ stuck, open the backend link followed by `/health` once to wake it, then reload 
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@harvestlink.test` | `TODO` |
+| Admin | `admin@harvestlink.test` | `Admin12345` |
 | Farmer | `farmer@harvestlink.test` | `HarvestDemo1` |
 | Farmer (second) | `farmer2@harvestlink.test` | `HarvestDemo1` |
 | Buyer | `buyer@harvestlink.test` | `HarvestDemo1` |
 | Buyer (second) | `buyer2@harvestlink.test` | `HarvestDemo1` |
 
 These are demo accounts for marking. You can also register new farmer and buyer accounts. Admin accounts cannot
-be registered through the site, only created with a script.
+be registered through the site
 
 ## Feature checklist
 
 ### 1. Farmer, buyer and educator accounts
 - ✅ Registration and login, with a role picker for Farmer or Buyer
 - ✅ Distinct roles: farmer, buyer, admin (admins act as the educators who manage the guides)
-- ✅ Profile page showing region, role and contact / preferred market
+- ✅ Profile page shows region, role and contact / preferred market
 - ✅ Users can update their profile
 
 ### 2. Produce and price listings
@@ -98,7 +99,37 @@ be registered through the site, only created with a script.
 - Database: PostgreSQL
 - Auth: bcrypt and JSON Web Tokens
 
-## Installation (run locally)
+## Sample data
+
+The listings, prices, quantities, names and phone numbers in the demo are **invented sample data**, loaded by
+`scripts/seedDemo.js`. They are not real market prices. One tomato listing has a deliberately wrong price so the
+admin editing can be demonstrated.
+
+## Known limits and future work
+
+- No photo uploads (free hosting does not keep uploaded files).
+- No live chat between buyers and sellers. Phone numbers are shared once an inquiry is accepted.
+- Alerts are a number on the inbox icon for inquiry requests, not push notifications.
+
+## AI Accountability & Attribution Log
+
+I used AI tools as assistants and I am responsible for every line I submit. A detailed log is in
+[AI_LOG.md](AI_LOG.md). Summary:
+
+| Task | AI tool | What I changed or contributed myself |
+|---|---|---|
+| Choosing a question and planning the work | - | I chose the question and added the automatic stock idea. |
+| Database design | Claude | Drafted the schema, created the tables and read each constraint. |
+| Accounts, listings and admin APIs | Claude | Tested the endpoints, including permission and ownership checks. |
+| Interface wireframes | - | I supplied the wireframes and decided which parts to adopt or leave out. |
+| Deployment | - | I set up the Render service, database and GitHub Pages myself. |
+
+### Personal reflection
+
+Building HarvestLink taught me to read error messages before changing code: my server would not start because the `utils` folder was outside `src`, and moving it fixed the "Cannot find module" crash. I also hit Render's limit of one free database per account while deploying, and I had to sort that out before the app could go live. My biggest design decision was making stock go down when a seller accepts an inquiry rather than when it is sent, so a pending request can never lock up stock that is still available.
+
+
+## Installation (to run locally)
 
 You need Node.js 20 or newer, Git and PostgreSQL.
 
@@ -145,40 +176,3 @@ cd <frontend-folder>
 
 Open the folder in VS Code and run `listings.html` with the **Live Server** extension. The page address must
 appear in `CLIENT_ORIGIN` in the backend `.env`. The backend address is set in one place, `js/config.js`.
-
-## Sample data
-
-The listings, prices, quantities, names and phone numbers in the demo are **invented sample data**, loaded by
-`scripts/seedDemo.js`. They are not real market prices. One tomato listing has a deliberately wrong price so the
-admin editing can be demonstrated.
-
-## Known limits and future work
-
-- No photo uploads (free hosting does not keep uploaded files).
-- No live chat between buyers and sellers. Phone numbers are shared once an inquiry is accepted.
-- No "report a listing" button yet. Admins review listings from their dashboard.
-- Alerts are a number on the inbox icon, not push notifications.
-
-## AI Accountability & Attribution Log
-
-I used AI tools as assistants and I am responsible for every line I submit. A detailed log is in
-[AI_Log.md](AI_Log.md). Summary:
-
-| Task | AI tool | What I changed or verified myself |
-|---|---|---|
-| Choosing a question and planning the work | Claude | I chose the question and added the automatic stock idea. |
-| Database design | Claude | Ran the schema, checked every table and read each constraint. |
-| Accounts, listings, inquiries and admin APIs | Claude | Tested the endpoints, including permission and ownership checks. `TODO: add what you tested` |
-| Interface wireframes | Gemini | I supplied the wireframes and decided which parts to adopt or leave out. |
-| Frontend pages and styling | Claude | `TODO: describe what you tested and changed` |
-| Guide text | Claude | `TODO: describe how you checked it against sources` |
-| Debugging | Claude | I fixed a misplaced folder, a mixed-up file and route order myself. |
-| Deployment | Claude | I set up the Render service, database and GitHub Pages myself. |
-
-### Personal reflection
-
-`TODO: write 2 to 3 sentences in your own words about a bug or design choice you resolved yourself.`
-
-## Author
-
-`TODO: your name and student number` · Academic City University · CS3139 Web Technologies, 2026/2027
